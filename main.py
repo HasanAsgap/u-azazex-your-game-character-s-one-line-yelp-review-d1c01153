@@ -11,6 +11,7 @@ REVIEW = (
 def main() -> None:
     assert 1 <= len(REVIEW) <= 199, len(REVIEW)
     assert "\n" not in REVIEW
+    assert REVIEW.startswith("★☆☆☆☆ "), "Yelp review must open with its stars"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(REVIEW)
